@@ -1,0 +1,85 @@
+{
+  "title": "The Rogue Student",
+  "description": "Analyze the student performance data below. One student's result doesn't fit the statistical pattern. Identify the outlier.",
+  "question": "Which student has an unusual grade compared to their study time?",
+  "hint": "Identify the student whose grade deviates the most from others in the same study-time category.",
+  "students": [
+    {
+      "id": "S1",
+      "studytime": 2,
+      "G3": 16
+    },
+    {
+      "id": "S10",
+      "studytime": 3,
+      "G3": 0
+    },
+    {
+      "id": "S11",
+      "studytime": 2,
+      "G3": 9
+    },
+    {
+      "id": "S12",
+      "studytime": 1,
+      "G3": 6
+    },
+    {
+      "id": "S13",
+      "studytime": 1,
+      "G3": 16
+    },
+    {
+      "id": "S14",
+      "studytime": 1,
+      "G3": 12
+    },
+    {
+      "id": "S2",
+      "studytime": 4,
+      "G3": 8
+    },
+    {
+      "id": "S3",
+      "studytime": 1,
+      "G3": 15
+    },
+    {
+      "id": "S4",
+      "studytime": 2,
+      "G3": 10
+    },
+    {
+      "id": "S5",
+      "studytime": 3,
+      "G3": 13
+    },
+    {
+      "id": "S6",
+      "studytime": 3,
+      "G3": 9
+    },
+    {
+      "id": "S7",
+      "studytime": 2,
+      "G3": 11
+    },
+    {
+      "id": "S8",
+      "studytime": 2,
+      "G3": 9
+    },
+    {
+      "id": "S9",
+      "studytime": 4,
+      "G3": 12
+    }
+  ],
+  "answer_id": "S1",
+  "explanation": "S1 studies 2 hours yet reaches 16 points, about 5.0 above the group mean of 11.0.",
+  "stats": {
+    "total_students": 14,
+    "correlation": 0.098,
+    "outlier_z_score": 1.71
+  }
+}

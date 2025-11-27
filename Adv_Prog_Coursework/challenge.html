@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>The Rogue Student</title>
+    <style>
+        /* Styles prototyped with GitHub Copilot */
+        body { font-family: 'Segoe UI', sans-serif; max-width: 820px; margin: 40px auto; padding: 24px; }
+        table { width: 100%; border-collapse: collapse; margin: 18px 0; }
+        th, td { border: 1px solid #444; padding: 8px 10px; text-align: left; }
+        th { background: #efefef; }
+        tr:hover { background: #fafafa; cursor: pointer; }
+        .selected { background: #ffe066 !important; }
+        .correct { background: #3fa34d !important; color: #fff; }
+        .incorrect { background: #d64550 !important; color: #fff; }
+        button { padding: 10px 18px; margin: 8px 6px; font-size: 15px; cursor: pointer; }
+        #result { margin-top: 18px; padding: 14px; border: 2px solid #333; display: none; }
+    </style>
+</head>
+<body>
+    <h1>The Rogue Student</h1>
+    <p>Analyze the student performance data below. One student's result doesn't fit the statistical pattern. Identify the outlier.</p>
+
+    <h3>Question</h3>
+    <p>Which student has an unusual grade compared to their study time?</p>
+
+    <h3>Data</h3>
+    <p><em>Select a row before submitting.</em></p>
+    <table id="dataTable">
+        <tr><th>Student ID</th><th>Study Time (hrs/week)</th><th>Final Grade</th></tr>
+            <tr onclick="selectStudent('S1', this)"><td>S1</td><td>2</td><td>16</td></tr>
+            <tr onclick="selectStudent('S10', this)"><td>S10</td><td>3</td><td>0</td></tr>
+            <tr onclick="selectStudent('S11', this)"><td>S11</td><td>2</td><td>9</td></tr>
+            <tr onclick="selectStudent('S12', this)"><td>S12</td><td>1</td><td>6</td></tr>
+            <tr onclick="selectStudent('S13', this)"><td>S13</td><td>1</td><td>16</td></tr>
+            <tr onclick="selectStudent('S14', this)"><td>S14</td><td>1</td><td>12</td></tr>
+            <tr onclick="selectStudent('S2', this)"><td>S2</td><td>4</td><td>8</td></tr>
+            <tr onclick="selectStudent('S3', this)"><td>S3</td><td>1</td><td>15</td></tr>
+            <tr onclick="selectStudent('S4', this)"><td>S4</td><td>2</td><td>10</td></tr>
+            <tr onclick="selectStudent('S5', this)"><td>S5</td><td>3</td><td>13</td></tr>
+            <tr onclick="selectStudent('S6', this)"><td>S6</td><td>3</td><td>9</td></tr>
+            <tr onclick="selectStudent('S7', this)"><td>S7</td><td>2</td><td>11</td></tr>
+            <tr onclick="selectStudent('S8', this)"><td>S8</td><td>2</td><td>9</td></tr>
+            <tr onclick="selectStudent('S9', this)"><td>S9</td><td>4</td><td>12</td></tr>
+    </table>
+
+    <h3>Hint</h3>
+    <p>Identify the student whose grade deviates the most from others in the same study-time category.</p>
+
+    <button onclick="checkAnswer()">Submit Answer</button>
+    <button onclick="showAnswer()">Reveal Answer</button>
+    <button onclick="resetSelection()">Reset</button>
+
+    <div id="result"></div>
+
+    <script>
+        let selectedId = null;
+        let selectedRow = null;
+        const correctAnswer = 'S1';
+
+        function selectStudent(id, row) {
+            if (selectedRow) {
+                selectedRow.classList.remove('selected');
+            }
+            selectedId = id;
+            selectedRow = row;
+            row.classList.add('selected');
+            document.getElementById('result').style.display = 'none';
+        }
+
+        function checkAnswer() {
+            if (!selectedId) {
+                alert('Pick a student first.');
+                return;
+            }
+            const result = document.getElementById('result');
+            if (selectedId === correctAnswer) {
+                selectedRow.classList.remove('selected');
+                selectedRow.classList.add('correct');
+                result.innerHTML = '<h3 style="margin:0;color:#3fa34d;">Correct</h3><p>S1 studies 2 hours yet reaches 16 points, about 5.0 above the group mean of 11.0.</p>';
+                result.style.borderColor = '#3fa34d';
+            } else {
+                selectedRow.classList.remove('selected');
+                selectedRow.classList.add('incorrect');
+                result.innerHTML = '<h3 style="margin:0;color:#d64550;">Not quite</h3><p>Look again at students who have the same study-time value. Which one’s grade stands out the most from the rest of that group?</p>';
+                result.style.borderColor = '#d64550';
+            }
+            result.style.display = 'block';
+        }
+
+        function showAnswer() {
+            document.querySelectorAll('#dataTable tr').forEach(row => {
+                const firstCell = row.querySelector('td');
+                if (firstCell && firstCell.textContent === correctAnswer) {
+                    row.classList.add('correct');
+                }
+            });
+            const result = document.getElementById('result');
+            result.innerHTML = '<h3 style="margin:0;">Answer: ' + correctAnswer + '</h3><p>S1 studies 2 hours yet reaches 16 points, about 5.0 above the group mean of 11.0.</p>';
+            result.style.borderColor = '#3fa34d';
+            result.style.display = 'block';
+        }
+
+        function resetSelection() {
+            selectedId = null;
+            selectedRow = null;
+            document.querySelectorAll('#dataTable tr').forEach(row => {
+                row.classList.remove('selected', 'correct', 'incorrect');
+            });
+            document.getElementById('result').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
